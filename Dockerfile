@@ -10,12 +10,13 @@ COPY --from=composer:latest /usr/bin/composer /usr/bin/composer
 
 COPY . .
 
-RUN composer install --no-dev --optimize-autoloader
+# install dependencies FIRST
+RUN composer install --no-dev --optimize-autoloader --no-interaction
 
+# permissions
 RUN chmod -R 775 storage bootstrap/cache
-
-RUN php artisan optimize:clear
 
 EXPOSE 10000
 
-CMD sh -c "php artisan config:clear && php artisan cache:clear && php artisan serve --host=0.0.0.0 --port=10000"
+# IMPORTANT: run ONLY server (no artisan during startup)
+CMD php artisan serve --host=0.0.0.0 --port=10000
