@@ -13,8 +13,9 @@ return new class extends Migration
     {
         Schema::create('training_courses_enrolments', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('StudentID')->references('id')->on('students')->onUpdate('cascade');
-            $table->foreignId('training_courses_id')->references('id')->on('training_courses')->onUpdate('cascade');
+            $table->foreignId('StudentID')->references('id')->on('students')->onUpdate('cascade')->onDelete('cascade');
+            $table->foreignId('training_courses_id')->references('id')->on('training_courses')->onUpdate
+            ('cascade')->onDelete('cascade');
             $table->date('enrolments_date')->comment('Training course record date');
             $table->timestamps();
         });

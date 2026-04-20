@@ -65,7 +65,7 @@
                 <table id="example2" class="table table-bordered table-hover">
                     <thead>
                         <tr>
-                            
+
                             <th> Name Student</th>
                             <th>Registration Date </th>
                             <th> Added</th>
@@ -82,21 +82,23 @@
 
                                 <td>{{ $info->created_at }}</td>
 
-                                <td style="width:15%">
+                                <td style="width:15%; vertical-align: middle;">
+                                    <a href="{{ route('certificate.download', $info->id) }}"
+                                        class="btn btn-sm btn-info btn-block" target="_blank"
+                                        style="display: block; width: 100%; margin-bottom: 5px; color: white;">
+                                        <i class="fas fa-certificate"></i> Certificate
+                                    </a>
 
-
-
-                                  
-                                    <a href="{{ route('training_courses.DeleteStudentFromTrainingCourses', $info->id) }}" class="button"
-                                        style="background-color:red; color:white; padding:10px;margin:2px">Delete</a><br><br>
-                                   
+                                    <a href="{{ route('training_courses.DeleteStudentFromTrainingCourses', $info->id) }}"
+                                        class="btn btn-sm btn-danger btn-block" style="display: block; width: 100%;">
+                                        <i class="fas fa-trash"></i> Delete
+                                    </a>
                                 </td>
                             </tr>
                         @endforeach
                     </tbody>
                 </table>
-
-@endif
+            @endif
 
 
         </div>

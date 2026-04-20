@@ -50,26 +50,33 @@
                             @foreach ($data as $info)
                                 <tr>
                                     <td>{{ $info->course_name }}</td>
-                                    <td> {{ $info->price*1 }}</td>
+                                    <td> {{ $info->price * 1 }}</td>
                                     <td>{{ $info->start_date }} </td>
                                     <td>{{ $info->end_date }} </td>
-                                 
+
                                     <td>{{ $info->notes }} </td>
 
-                                  
+
                                     <td>{{ $info->created_at }}</td>
                                     <td>{{ $info->updated_at }}</td>
-                                    <td style="width:15%">
+                                    <td style="width:15%; vertical-align: middle;">
+                                        <a href="{{ route('training_courses.edit', $info->id) }}"
+                                            class="btn btn-sm btn-success btn-block"
+                                            style="display: block; width: 100%; margin-bottom: 4px; color: white;">
+                                            <i class="fas fa-edit"></i> Edit
+                                        </a>
 
+                                        <a href="{{ route('training_courses.details', $info->id) }}"
+                                            class="btn btn-sm btn-primary btn-block"
+                                            style="display: block; width: 100%; margin-bottom: 4px; color: white; background-color: rgb(79, 85, 156);">
+                                            <i class="fas fa-users"></i> Students
+                                        </a>
 
-
-                                        <a href="{{ route('training_courses.edit', $info->id) }}" class="button"
-                                            style="background-color:green; color:white; padding:10px;margin:2px">Edit</a>
-                                        {{-- <a href="{{ route('courses.destroy' ,$info->id) }}" class="button" style="background-color:green; color:white; padding:10px">Edit</a> --}}
-                                        <a href="{{ route('training_courses.destroy', $info->id) }}" class="button"
-                                            style="background-color:red; color:white; padding:10px;margin:2px">Delete</a><br><br>
-                                            <a href="{{ route('training_courses.details', $info->id) }}" class="button"
-                                            style="background-color:rgb(79, 85, 156); color:white; padding:10px">Students</a>
+                                        <a href="{{ route('training_courses.destroy', $info->id) }}"
+                                            class="btn btn-sm btn-danger btn-block" style="display: block; width: 100%;"
+                                            onclick="return confirm('Are you sure?')">
+                                            <i class="fas fa-trash"></i> Delete
+                                        </a>
                                     </td>
                                 </tr>
                             @endforeach

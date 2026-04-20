@@ -55,7 +55,7 @@
                                     <td> {{ $info->country_name }}</td>
                                     <td>{{ $info->address }} </td>
                                     <td>{{ $info->phone }} </td>
-                                    <td> <img style="width: 70px; height=50px" src="{{ asset('uploads/'.$info->image) }}">
+                                    <td> <img style="width: 70px; height=50px" src="{{ asset('uploads/' . $info->image) }}">
                                     </td>
                                     <td>{{ $info->notes }} </td>
 
@@ -68,12 +68,18 @@
                                     </td>
                                     <td>{{ $info->created_at }}</td>
                                     <td>{{ $info->updated_at }}</td>
-                                    <td style="width:15%">
-                                        <a href="{{ route('students.edit', $info->id) }}" class="button"
-                                            style="background-color:green; color:white; padding:10px;margin:2px">Edit</a>
-                                        {{-- <a href="{{ route('courses.destroy' ,$info->id) }}" class="button" style="background-color:green; color:white; padding:10px">Edit</a> --}}
-                                        <a href="{{ route('students.destroy', $info->id) }}" class="button"
-                                            style="background-color:red; color:white; padding:10px;margin:2px">Delete</a>
+                                    <td style="width:15%; vertical-align: middle;">
+                                        <a href="{{ route('students.edit', $info->id) }}"
+                                            class="btn btn-sm btn-success btn-block"
+                                            style="display: block; width: 100%; margin-bottom: 5px; color: white;">
+                                            <i class="fas fa-edit"></i> Edit
+                                        </a>
+
+                                        <a href="{{ route('students.destroy', $info->id) }}"
+                                            class="btn btn-sm btn-danger btn-block" style="display: block; width: 100%;"
+                                            onclick="return confirm('Are you sure you want to delete this student?')">
+                                            <i class="fas fa-trash"></i> Delete
+                                        </a>
                                     </td>
                                 </tr>
                             @endforeach
