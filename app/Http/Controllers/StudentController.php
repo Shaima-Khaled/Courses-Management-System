@@ -108,4 +108,3 @@ if($request->has('photo')){
         return redirect()->route('students.index')->with(['success' => 'The data has been delete sucessfully']);
     }
 }
-

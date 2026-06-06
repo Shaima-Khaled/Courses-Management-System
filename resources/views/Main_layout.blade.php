@@ -20,10 +20,10 @@
         <a class="nav-link" data-widget="pushmenu" href="#"><i class="fas fa-bars"></i></a>
       </li>
       <li class="nav-item d-none d-sm-inline-block">
-        <a href="{{ route('home') }}" class="nav-link">Home</a>
+        <a href="{{ route('contact') }}" class="nav-link">Home</a>
       </li>
       <li class="nav-item d-none d-sm-inline-block">
-        <a href="#" class="nav-link">Contact</a>
+        <a href="{{ route('contact') }}" class="nav-link">Contact</a>
       </li>
     </ul>
 
@@ -67,7 +67,8 @@
               <i class="nav-icon fas fa-tachometer-alt"></i>
               <p> Main <i class="right fas fa-angle-left"></i> </p>
             </a>
-            <ul class="nav nav-treeview">
+
+            {{-- <ul class="nav nav-treeview">
               <li class="nav-item">
                 <a href="{{ route ('courses.index') }}" class="nav-link">
                   <i class="far fa-circle nav-icon text-info"></i>
@@ -86,7 +87,38 @@
                   <p>Training Courses</p>
                 </a>
               </li>
-            </ul>
+            </ul> --}}
+
+<ul class="nav nav-treeview">
+
+<li class="nav-item">
+    <a href="{{ route('courses.index') }}" class="nav-link">
+        <i class="far fa-circle nav-icon text-info"></i>
+        <p>Setting Courses</p>
+    </a>
+</li>
+
+@if(Auth::user()->role == 'admin')
+<li class="nav-item">
+    <a href="{{ route('students.index') }}" class="nav-link">
+        <i class="far fa-circle nav-icon text-success"></i>
+        <p>Students Data</p>
+    </a>
+</li>
+@endif
+
+<li class="nav-item">
+    <a href="{{ route('training_courses.index') }}" class="nav-link">
+        <i class="far fa-circle nav-icon text-warning"></i>
+        <p>Training Courses</p>
+    </a>
+</li>
+
+
+</ul>
+
+
+
           </li>
 
           <li class="nav-header">ACCOUNT SETTINGS</li>

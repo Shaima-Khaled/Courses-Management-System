@@ -23,9 +23,15 @@ class AuthController extends Controller
 
         if (Auth::attempt($credentials)) {
             $request->session()->regenerate();
-            return redirect()->intended('students'); // سيوجهك لصفحة الطلاب بعد الدخول
+            
+            $user = Auth::user();
+            if ($user->role == 'admin') {
+                return redirect()->route('students.index');
+             }
+              
+              return redirect()->route('courses.index');
+        
         }
-
         return back()->withErrors([
             'email' => 'البيانات المدخلة غير مطابقة لسجلاتنا.',
         ]);
