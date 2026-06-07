@@ -18,40 +18,34 @@ Route::get('login', [AuthController::class, 'showLogin'])->name('login');
 Route::post('login', [AuthController::class, 'login'])->name('login.post');
 
 
-// 2. المسارات العامة (Admin + Student)
 
 Route::middleware(['auth'])->group(function () {
 
-    // تسجيل الخروج
     Route::post('logout', [AuthController::class, 'logout'])->name('logout');
 
-    // عرض الكورسات
+   
     Route::get('courses', [CoursesController::class, 'index'])->name('courses.index');
 
-    // عرض الدورات التدريبية
+ 
     Route::get('training_courses', [Training_coursesController::class, 'index'])
         ->name('training_courses.index');
 
-    // تفاصيل الدورة
+   
     Route::get('details_training_courses/{id}', [Training_coursesController::class, 'details'])
         ->name('training_courses.details');
 
-    // تحميل الشهادة
+    
     Route::get('certificate/download/{id}', [CertificateController::class, 'generatePDF'])
         ->name('certificate.download');
-
 });
 
 
 
-// 3. مسارات الأدمن فقط
 
 Route::middleware(['auth', 'role:admin'])->group(function () {
 
-    // =========================
+    
     // Courses
-    // =========================
-
     Route::get('create_courses', [CoursesController::class, 'create'])
         ->name('courses.create');
 
@@ -68,10 +62,8 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
         ->name('courses.destroy');
 
 
-    // =========================
+    
     // Students
-    // =========================
-
     Route::get('students', [StudentController::class, 'index'])
         ->name('students.index');
 
@@ -91,10 +83,8 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
         ->name('students.destroy');
 
 
-    // =========================
+   
     // Training Courses
-    // =========================
-
     Route::get('create_training_courses', [Training_coursesController::class, 'create'])
         ->name('training_courses.create');
 
@@ -111,10 +101,8 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
         ->name('training_courses.destroy');
 
 
-    // =========================
-    // Students Inside Courses
-    // =========================
 
+    // Students Inside Courses
     Route::get(
         'AddStudentToTrainingCourses/{id}',
         [Training_coursesController::class, 'AddStudentToTrainingCourses']
@@ -129,10 +117,15 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
         'DeleteStudentFromTrainingCourses/{id}',
         [Training_coursesController::class, 'DeleteStudentFromTrainingCourses']
     )->name('training_courses.DeleteStudentFromTrainingCourses');
-
 });
-Route::get('/contact', function () { return view('contact'); })->name('contact');
-// المسار الاحتياطي
+
+
+Route::get('/contact', function () {
+    return view('contact');
+})->name('contact');
+
+
+
 Route::fallback(function () {
     return "الصفحة غير موجودة - Not Found";
 });

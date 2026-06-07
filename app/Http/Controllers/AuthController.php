@@ -7,13 +7,13 @@ use Illuminate\Support\Facades\Auth;
 
 class AuthController extends Controller
 {
-    // دالة عرض صفحة الدخول
+
     public function showLogin()
     {
-        return view('login'); // تأكدي أن لديكِ ملف اسمه login.blade.php
+        return view('login');
     }
 
-    // دالة معالجة الدخول
+
     public function login(Request $request)
     {
         $credentials = $request->validate([
@@ -23,21 +23,20 @@ class AuthController extends Controller
 
         if (Auth::attempt($credentials)) {
             $request->session()->regenerate();
-            
+
             $user = Auth::user();
             if ($user->role == 'admin') {
                 return redirect()->route('students.index');
-             }
-              
-              return redirect()->route('courses.index');
-        
+            }
+
+            return redirect()->route('courses.index');
         }
         return back()->withErrors([
-            'email' => 'البيانات المدخلة غير مطابقة لسجلاتنا.',
+            'email' => 'The data entered does not match our records',
         ]);
     }
 
-    // دالة تسجيل الخروج
+
     public function logout(Request $request)
     {
         Auth::logout();

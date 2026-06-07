@@ -11,7 +11,7 @@
     
     <style>
         body {
-            /* استخدام خلفية رمادية فاتحة جداً تشبه واجهات AdminLTE الداخلية */
+            
             background-color: #f4f6f9 !important;
             height: 100vh;
             display: flex;
@@ -24,7 +24,7 @@
         }
         .card {
             border: none;
-            border-top: 4px solid #007bff; /* الخط الأزرق المشهور في AdminLTE */
+            border-top: 4px solid #007bff; 
             border-radius: 8px;
             box-shadow: 0 10px 25px rgba(0,0,0,0.1) !important;
         }

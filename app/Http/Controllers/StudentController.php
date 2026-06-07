@@ -47,37 +47,37 @@ class StudentController extends Controller
         $student->notes = $request->notes;
         $student->active = $request->active;
         //upload image
-        if($request->has('photo')){
-            $image=$request->photo;
-            $extension=strtolower($image->extension());
-            $filename=time().rand(1,1000).".".$extension;
-            $image->move('uploads',$filename);
-            $student->image=$filename;
+        if ($request->has('photo')) {
+            $image = $request->photo;
+            $extension = strtolower($image->extension());
+            $filename = time() . rand(1, 1000) . "." . $extension;
+            $image->move('uploads', $filename);
+            $student->image = $filename;
         }
         $student->save();
         return redirect()->route('students.index')->with(['success' => 'Data added successfully']);
     }
 
 
-public function edit($id)
+    public function edit($id)
     {
         $data = Students::find($id);
         if (empty($data)) {
             return redirect()->route('students.index')->with(['error' => 'Sorry unable to access the requested data']);
         }
         $countries = Countries::select('id', 'name')->where("active", 1)->get();
-        return view('students.edit', ['data' => $data,'countries'=>$countries]);
+        return view('students.edit', ['data' => $data, 'countries' => $countries]);
     }
 
 
- public function update($id,CreateStudentRequest $request)
+    public function update($id, CreateStudentRequest $request)
     {
 
         $dataStudents = Students::find($id);
         if (empty($dataStudents)) {
             return redirect()->route('students.index')->with(['error' => 'Sorry unable to access the requested data']);
         }
-       $dataStudents->name = $request->name;
+        $dataStudents->name = $request->name;
         $dataStudents->country_id = $request->country_id;
         $dataStudents->nationalID = $request->nationalID;
         $dataStudents->phone = $request->phone;
@@ -86,19 +86,19 @@ public function edit($id)
         $dataStudents->active = $request->active;
         $dataStudents->save();
 
-if($request->has('photo')){
-            $image=$request->photo;
-            $extension=strtolower($image->extension());
-            $filename=time().rand(1,1000).".".$extension;
-            $image->move('uploads',$filename);
-            $dataStudents->image=$filename;
+        if ($request->has('photo')) {
+            $image = $request->photo;
+            $extension = strtolower($image->extension());
+            $filename = time() . rand(1, 1000) . "." . $extension;
+            $image->move('uploads', $filename);
+            $dataStudents->image = $filename;
         }
 
 
         return redirect()->route('students.index')->with(['success' => 'The data has been updated sucessfully']);
     }
 
- public function destroy($id)
+    public function destroy($id)
     {
         $dataStudents = Students::find($id);
         if (empty($dataStudents)) {

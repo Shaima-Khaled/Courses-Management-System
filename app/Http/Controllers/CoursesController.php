@@ -12,7 +12,7 @@ class CoursesController extends Controller
     public function index()
     {
         $data = Courses::all();
-       
+
         return view('courses.index', ['data' => $data]);
     }
 
@@ -37,10 +37,7 @@ class CoursesController extends Controller
         return view('courses.create');
     }
 
-    // public function store(Request $request)
-    // {
-    //     // حفظ البيانات
-    // }
+
     public function store(CreateCourseValidationRequest $request)
     {
         $counter = Courses::where('name', '=', $request->name)->count();
