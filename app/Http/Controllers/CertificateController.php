@@ -5,6 +5,9 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use App\Models\Training_coursesController;
 use Barryvdh\DomPdf\Facade\Pdf;
+use Illuminate\Support\Facades\Auth;
+use App\Models\Students;
+use Illuminate\Support\Facades\DB;
 
 class CertificateController extends Controller
 {

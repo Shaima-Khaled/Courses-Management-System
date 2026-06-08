@@ -6,6 +6,8 @@ use App\Http\Requests\CreateStudentRequest;
 use App\Models\Countries;
 use Illuminate\Http\Request;
 use App\Models\Students;
+use App\Models\User;
+use Illuminate\Support\Facades\Hash;
 
 class StudentController extends Controller
 {
@@ -34,11 +36,26 @@ class StudentController extends Controller
 
     public function store(CreateStudentRequest $request)
     {
-        $counter = students::where('name', '=', $request->name)->count();
+        $counter = Students::where('name', '=', $request->name)->count();
+
         if ($counter > 0) {
-            return redirect()->back()->with(['error' => 'sorry the name is already registered'])->withInput();
+            return redirect()->back()
+                ->with(['error' => 'sorry the name is already registered'])
+                ->withInput();
         }
-        $student = new students();
+
+        // Create User Account
+        $user = User::create([
+            'name'     => $request->name,
+            'email'    => $request->email,
+            'password' => Hash::make($request->password),
+            'role'     => 'student'
+        ]);
+
+        // Create Student
+        $student = new Students();
+
+        $student->user_id = $user->id;
         $student->name = $request->name;
         $student->country_id = $request->country_id;
         $student->nationalID = $request->nationalID;
@@ -46,16 +63,26 @@ class StudentController extends Controller
         $student->address = $request->address;
         $student->notes = $request->notes;
         $student->active = $request->active;
-        //upload image
+
+        // Upload Image
         if ($request->has('photo')) {
+
             $image = $request->photo;
+
             $extension = strtolower($image->extension());
+
             $filename = time() . rand(1, 1000) . "." . $extension;
+
             $image->move('uploads', $filename);
+
             $student->image = $filename;
         }
+
         $student->save();
-        return redirect()->route('students.index')->with(['success' => 'Data added successfully']);
+
+        return redirect()
+            ->route('students.index')
+            ->with(['success' => 'Student and user account created successfully']);
     }
 
 

@@ -27,6 +27,37 @@
                     @enderror
                 </div>
 
+
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" name="email" class="form-control" id="email" value="{{ old('email') }}">
+
+                    @error('email')
+                        <span style="color:red">{{ $message }}</span>
+                    @enderror
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" name="password" class="form-control" id="password">
+
+                    @error('password')
+                        <span style="color:red">{{ $message }}</span>
+                    @enderror
+                </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
                 <div class="form-group">
 
                     <label>Student Country</label>

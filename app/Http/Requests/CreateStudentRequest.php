@@ -23,6 +23,8 @@ class CreateStudentRequest extends FormRequest
     {
         return [
             'name' => 'required',
+            'email' => 'required|email|unique:users,email',
+            'password' => 'required|min:6',
             'country_id' => 'required',
             'nationalID' => 'required',
             'phone' => 'required',
@@ -33,11 +35,15 @@ class CreateStudentRequest extends FormRequest
     {
         return [
             'name.required' => 'Name field is required',
+            'email.required' => 'Email field is required',
+            'email.email' => 'Invalid email format',
+            'email.unique' => 'Email already exists',
+            'password.required' => 'Password field is required',
+            'password.min' => 'Password must be at least 6 characters',
             'country_id.required' => 'Country field is required',
             'nationalID.required' => 'NationalID field is required',
             'phone.required' => 'Phone field is required',
-            'active.required' => 'Active field is required'
-
+            'active.required' => 'Active field is required',
         ];
     }
 }
