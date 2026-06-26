@@ -43,7 +43,6 @@ Route::middleware(['auth'])->group(function () {
 
 
 Route::middleware(['auth', 'role:admin'])->group(function () {
-
     
     // Courses
     Route::get('create_courses', [CoursesController::class, 'create'])
@@ -125,7 +124,6 @@ Route::get('/contact', function () {
 })->name('contact');
 
 
-
 Route::fallback(function () {
-    return "الصفحة غير موجودة - Not Found";
+    return "Page Not Found";
 });

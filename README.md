@@ -1,59 +1,124 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Courses Management System
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+## Project Overview
 
-## About Laravel
+The Courses Management System is a web application developed using the Laravel framework to manage students, courses, training courses, enrollments, and certificates. The system provides two user roles (Administrator and Student) with different permissions using Role-Based Access Control (RBAC).
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Project Objectives
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+* Manage students.
+* Manage courses.
+* Create training courses.
+* Register students in training courses.
+* Generate PDF certificates.
+* Apply authentication and authorization.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## Features
 
-## Learning Laravel
+### Administrator
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+* Secure login.
+* Manage students (CRUD).
+* Manage courses (CRUD).
+* Manage training courses.
+* Register students in training courses.
+* Remove students from training courses.
+* Generate course certificates.
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+### Student
 
-## Laravel Sponsors
+* Secure login.
+* View available training courses.
+* View registered courses.
+* Download certificates.
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+## Technologies Used
 
-### Premium Partners
+* Laravel
+* PHP
+* MySQL
+* Blade
+* Bootstrap
+* Eloquent ORM
+* Middleware
+* Authentication
+* Authorization (RBAC)
+* Form Request Validation
+* DomPDF
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+## Database
 
-## Contributing
+The system contains the following tables:
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+* Users
+* Students
+* Countries
+* Courses
+* Training Courses
+* Training Course Enrollments
 
-## Code of Conduct
+Relationships are implemented using Primary Keys and Foreign Keys to ensure data integrity.
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+## System Architecture
 
-## Security Vulnerabilities
+The project follows the MVC architecture:
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+* Models: Handle database operations.
+* Controllers: Process business logic.
+* Views: Display the user interface.
+* Routes: Handle incoming requests.
 
-## License
+## Security
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+* Authentication using Laravel Auth.
+* Authorization using RBAC.
+* Middleware protection.
+* CSRF Protection.
+* Form Request Validation.
+* Password Hashing.
+* Session Management.
+
+## Installation
+
+```bash
+git clone <repository-url>
+
+composer install
+
+cp .env.example .env
+
+php artisan key:generate
+
+php artisan migrate
+
+php artisan serve
+```
+
+## User Roles
+
+* Administrator
+* Student
+
+Each role has different permissions according to the assigned role.
+
+## Project Structure
+
+* app/
+* routes/
+* resources/views/
+* database/
+* public/
+
+## Author
+
+**Developers:**
+- Shaima Khaled Mohammed
+- Aisha Abdul Salam
+- Madeline Hazaa
+- Marwa Hassan
+
+**Course:** Web Application Development
+
+**Framework:** Laravel
+
+**Year:** 2026

@@ -21,7 +21,8 @@
                 <div class="form-group">
                     <label for="name">Student Name</label>
                     <input autofocus type="text" name="name" class="form-control" id="name"
-                        value="{{ old('name', $data['name']) }}">
+                        value="{{ old('name', $data['name']) }}"
+                        oninput="this.value=this.value.replace(/[^A-Za-z\u0600-\u06FF\s]/g,'');">
                     @error('name')
                         <span style="color:red">{{ $message }}</span>
                     @enderror
@@ -57,18 +58,15 @@
 
                 <div class="form-group">
                     <label for="nationalID">NationalID</label>
-                    <input type="text" name="nationalID" class="form-control" id="nationalID"
+                    <input type="number" name="nationalID" class="form-control" id="nationalID"
                         value="{{ old('nationalID', $data['nationalID']) }}">
                 </div>
 
                 <div class="form-group">
                     <label for="phone">Phone</label>
-                    <input type="text" name="phone" class="form-control" id="phone"
+                    <input type="number" name="phone" class="form-control" id="phone"
                         value="{{ old('phone', $data['phone']) }}">
                 </div>
-
-
-
 
                 <div class="form-group">
                     <label for="notes">Notes</label>

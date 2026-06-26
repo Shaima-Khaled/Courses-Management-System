@@ -17,10 +17,12 @@
             style="width:80%;margin:0 auto;background-color:white">
             @csrf
             <div class="card-body">
+                
                 <div class="form-group">
                     <label for="name">Course Name</label>
                     <input autofocus type="text" name="name" class="form-control" id="name"
-                        value="{{ old('name', $data['name']) }}">
+                        value="{{ old('name', $data['name']) }}"
+                        oninput="this.value=this.value.replace(/[^A-Za-z0-9\u0600-\u06FF\s+#.-]/g,'');">
                     @error('name')
                         <span style="color:red">{{ $message }}</span>
                     @enderror

@@ -23,27 +23,16 @@ class StudentController extends Controller
     }
 
 
-
     public function create()
     {
-
-
         $countries = Countries::select('id', 'name')->where("active", 1)->get();
         return view('students.create', ['countries' => $countries]);
     }
 
 
-
     public function store(CreateStudentRequest $request)
     {
-        $counter = Students::where('name', '=', $request->name)->count();
-
-        if ($counter > 0) {
-            return redirect()->back()
-                ->with(['error' => 'sorry the name is already registered'])
-                ->withInput();
-        }
-
+        
         // Create User Account
         $user = User::create([
             'name'     => $request->name,
@@ -97,7 +86,7 @@ class StudentController extends Controller
     }
 
 
-    public function update($id, CreateStudentRequest $request)
+    public function update($id, Request $request)
     {
 
         $dataStudents = Students::find($id);
@@ -113,12 +102,20 @@ class StudentController extends Controller
         $dataStudents->active = $request->active;
         $dataStudents->save();
 
+
+        $user = User::find($dataStudents->user_id);
+        if ($user) {$user->name = $request->name;
+            $user->save();
+        }
+
+
         if ($request->has('photo')) {
             $image = $request->photo;
             $extension = strtolower($image->extension());
             $filename = time() . rand(1, 1000) . "." . $extension;
             $image->move('uploads', $filename);
             $dataStudents->image = $filename;
+            $dataStudents->save();
         }
 
 
@@ -131,6 +128,8 @@ class StudentController extends Controller
         if (empty($dataStudents)) {
             return redirect()->route('students.index')->with(['error' => 'Sorry unable to access the requested data']);
         }
+
+        User::find($dataStudents->user_id)?->delete();
         $dataStudents->delete();
         return redirect()->route('students.index')->with(['success' => 'The data has been delete sucessfully']);
     }

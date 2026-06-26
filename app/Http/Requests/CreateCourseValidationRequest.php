@@ -6,23 +6,17 @@ use Illuminate\Foundation\Http\FormRequest;
 
 class CreateCourseValidationRequest extends FormRequest
 {
-    /**
-     * Determine if the user is authorized to make this request.
-     */
+    
     public function authorize(): bool
     {
         return true;
     }
 
-    /**
-     * Get the validation rules that apply to the request.
-     *
-     * @return array<string, \Illuminate\Contracts\Validation\ValidationRule|array<mixed>|string>
-     */
+  
     public function rules(): array
     {
         return [
-            'name' => 'required',
+            'name' => 'required', 'regex:/^[^A-Za-z0-9\u0600-\u06FF\s+#.-]+$/u',
             'active' => 'required'
         ];
     }
@@ -30,7 +24,8 @@ class CreateCourseValidationRequest extends FormRequest
     {
         return [
             'name.required' => 'Name field is required',
-            'active.required' => 'Active field is required'
+            'active.required' => 'Active field is required',
+            
 
         ];
     }

@@ -5,6 +5,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta http-equiv="x-ua-compatible" content="ie=edge">
+    
 
     <title>@yield('title', 'Courses Management')</title>
 
@@ -22,7 +23,7 @@
                     <a class="nav-link" data-widget="pushmenu" href="#"><i class="fas fa-bars"></i></a>
                 </li>
                 <li class="nav-item d-none d-sm-inline-block">
-                    <a href="{{ route('contact') }}" class="nav-link">Home</a>
+                    <a href="{{ route('students.index') }}" class="nav-link">Home</a>
                 </li>
                 <li class="nav-item d-none d-sm-inline-block">
                     <a href="{{ route('contact') }}" class="nav-link">Contact</a>
@@ -58,7 +59,7 @@
             <div class="sidebar">
                 <div class="user-panel mt-3 pb-3 mb-3 d-flex">
                     <div class="image">
-                        <img src="{{ asset('admin/dist/img/avatar2.png') }}" class="img-circle elevation-2"
+                        <img src="{{ asset('admin/dist/img/boxed-bg.png') }}" class="img-circle elevation-2"
                             alt="User Image">
                     </div>
                     <div class="info">
@@ -101,11 +102,7 @@
                                     </a>
                                 </li>
 
-
                             </ul>
-
-
-
                         </li>
 
                         <li class="nav-header">ACCOUNT SETTINGS</li>

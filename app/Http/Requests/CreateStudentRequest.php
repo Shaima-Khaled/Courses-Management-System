@@ -6,28 +6,22 @@ use Illuminate\Foundation\Http\FormRequest;
 
 class CreateStudentRequest extends FormRequest
 {
-    /**
-     * Determine if the user is authorized to make this request.
-     */
+
     public function authorize(): bool
     {
         return true;
     }
 
-    /**
-     * Get the validation rules that apply to the request.
-     *
-     * @return array<string, \Illuminate\Contracts\Validation\ValidationRule|array<mixed>|string>
-     */
+
     public function rules(): array
     {
         return [
-            'name' => 'required',
+            'name' => ['required', 'regex:/^[\pL\s]+$/u'],
             'email' => 'required|email|unique:users,email',
             'password' => 'required|min:6',
             'country_id' => 'required',
-            'nationalID' => 'required',
-            'phone' => 'required',
+            'nationalID' => 'required|numeric|unique:students,nationalID',
+            'phone' => 'required|numeric',
             'active' => 'required'
         ];
     }
@@ -35,6 +29,7 @@ class CreateStudentRequest extends FormRequest
     {
         return [
             'name.required' => 'Name field is required',
+            'name.regex' => 'Student name must contain letters only',
             'email.required' => 'Email field is required',
             'email.email' => 'Invalid email format',
             'email.unique' => 'Email already exists',
@@ -42,8 +37,11 @@ class CreateStudentRequest extends FormRequest
             'password.min' => 'Password must be at least 6 characters',
             'country_id.required' => 'Country field is required',
             'nationalID.required' => 'NationalID field is required',
+            'nationalID.numeric' => 'National ID must contain numbers only',
             'phone.required' => 'Phone field is required',
+            'phone.numeric' => 'Phone must contain numbers only',
             'active.required' => 'Active field is required',
+
         ];
     }
 }
